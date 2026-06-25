@@ -1,0 +1,106 @@
+{% liquid
+  assign heading = section.settings.heading
+  assign description = section.settings.description
+  assign background_color = section.settings.background_color
+  assign text_color = section.settings.text_color
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign padding_top_mobile = section.settings.padding_top_mobile
+  assign padding_bottom_mobile = section.settings.padding_bottom_mobile
+
+  capture inline_styles
+    echo '--background-color: [value];' | replace: '[value]', background_color
+    echo '--text-color: [value];' | replace: '[value]', text_color
+    echo '--padding-top: [value]px;' | replace: '[value]', padding_top
+    echo '--padding-bottom: [value]px;' | replace: '[value]', padding_bottom
+    echo '--padding-top-mobile: [value]px;' | replace: '[value]', padding_top_mobile
+    echo '--padding-bottom-mobile: [value]px;' | replace: '[value]', padding_bottom_mobile
+  endcapture
+%}
+
+{% schema %}
+{
+  "name": "Custom section",
+  "tag": "section",
+  "class": "section custom-section-wrapper",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Custom section heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Add a description for this section.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom mobile",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom section"
+    }
+  ]
+}
+{% endschema %}
